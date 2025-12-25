@@ -1,4 +1,5 @@
 import asyncio
+from pathlib import Path
 
 from aiogram import Router, F
 from aiogram.types import CallbackQuery, FSInputFile
@@ -29,5 +30,8 @@ async def send_file(callback: CallbackQuery):
     await msg.edit_text("📨 Sending...")
     await callback.message.answer_document(FSInputFile(file_path.resolve()))
     await msg.edit_text("✅ Sent")
+
+    file_path.unlink()
     await callback.message.delete()
+
     session_storage.end_loading(user_id)
